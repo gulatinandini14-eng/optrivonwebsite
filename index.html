@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Optrivon Technologies Private Limited</title>
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #ffe6f7, #f4e8ff, #e8f0ff);
+      overflow-x: hidden;
+      color: #222;
+    }
+
+    /* NAVBAR */
+
+    nav {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(12px);
+      padding: 18px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .logo img {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .logo h1 {
+      color: #7b2cbf;
+      font-size: 28px;
+      font-weight: 800;
+    }
+
+    .logo p {
+      color: #ff0080;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #ff0080;
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 100vh;
+      padding: 80px 8%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 50px;
+    }
+
+    .hero-text {
+      flex: 1;
+    }
+
+    .hero-text h2 {
+      font-size: 65px;
+      line-height: 1.1;
+      color: #5a189a;
+      font-weight: 800;
+    }
+
+    .hero-text span {
+      color: #ff0080;
+    }
+
+    .hero-text p {
+      margin-top: 25px;
+      font-size: 19px;
+      line-height: 1.9;
+      color: #444;
+    }
+
+    .hero-buttons {
+      margin-top: 35px;
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 15px 35px;
+      border-radius: 40px;
+      border: none;
+      cursor: pointer;
+      font-size: 17px;
+      font-weight: 600;
+      transition: 0.4s;
+    }
+
+    .btn1 {
+      background: linear-gradient(to right, #ff0080, #7b2cbf);
+      color: white;
+      box-shadow: 0 10px 30px rgba(255, 0, 128, 0.3);
+    }
+
+    .btn2 {
+      background: white;
+      border: 2px solid #7b2cbf;
+      color: #7b2cbf;
+    }
+
+    .btn:hover {
+      transform: translateY(-5px) scale(1.04);
+    }
+
+    .hero-image {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-image img {
+      width: 420px;
+      border-radius: 35px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+
+    /* SECTION */
+
+    section {
+      padding: 90px 8%;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 45px;
+      color: #6a00f4;
+      margin-bottom: 50px;
+      font-weight: 800;
+    }
+
+    .card {
+      background: white;
+      border-radius: 35px;
+      padding: 40px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+    }
+
+    /* ABOUT */
+
+    .about-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+
+    .promoter {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      background: #fff0f7;
+      padding: 20px;
+      border-radius: 25px;
+      margin-top: 20px;
+    }
+
+    .promoter img {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .office {
+      background: linear-gradient(135deg, #f3d9ff, #ffe6f7);
+      border-radius: 30px;
+      padding: 30px;
+    }
+
+    .office img {
+      width: 100%;
+      border-radius: 25px;
+      margin-top: 20px;
+    }
+
+    /* PRODUCT */
+
+    .product-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .product-box img {
+      width: 100%;
+      border-radius: 30px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .price {
+      margin: 25px 0;
+      padding: 20px;
+      border-radius: 20px;
+      background: #f3e8ff;
+      color: #7b2cbf;
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    /* BRANCHES */
+
+    .branches {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+    }
+
+    .branch-card {
+      background: white;
+      padding: 40px;
+      border-radius: 30px;
+      text-align: center;
+      transition: 0.4s;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    .branch-card:hover {
+      transform: translateY(-10px);
+    }
+
+    .branch-card h3 {
+      margin-top: 15px;
+      color: #ff0080;
+      font-size: 28px;
+    }
+
+    /* VISION */
+
+    .vision {
+      background: linear-gradient(to right, #6a00f4, #ff0080);
+      color: white;
+      border-radius: 40px;
+      padding: 70px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+    }
+
+    .vision h2 {
+      font-size: 50px;
+      margin-bottom: 20px;
+    }
+
+    .vision p {
+      font-size: 22px;
+      line-height: 1.8;
+    }
+
+    /* CONTACT */
+
+    .contact-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+
+    .contact-info div {
+      background: #fff0f7;
+      padding: 25px;
+      border-radius: 25px;
+      margin-bottom: 20px;
+    }
+
+    .contact-info h3 {
+      color: #ff0080;
+      margin-bottom: 10px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 18px;
+      margin-bottom: 20px;
+      border-radius: 20px;
+      border: 1px solid #ccc;
+      outline: none;
+      font-size: 16px;
+    }
+
+    .contact-form button {
+      width: 100%;
+    }
+
+    /* FOOTER */
+
+    footer {
+      background: black;
+      color: white;
+      text-align: center;
+      padding: 50px 20px;
+      margin-top: 50px;
+    }
+
+    footer img {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 20px;
+    }
+
+    footer h2 {
+      color: #ff66c4;
+    }
+
+    footer p {
+      color: #ccc;
+      margin-top: 10px;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:900px) {
+
+      .hero,
+      .about-container,
+      .product-box,
+      .contact-box {
+        grid-template-columns: 1fr;
+        flex-direction: column;
+      }
+
+      .hero-text h2 {
+        font-size: 45px;
+      }
+
+      nav ul {
+        display: none;
+      }
+
+      .hero-image img {
+        width: 100%;
+      }
+
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+
+  <nav>
+
+    <div class="logo">
+
+      <!-- Replace logo.jpg with your logo image -->
+      <img src="log.jpeg" alt="Logo">
+
+      <div>
+        <h1>Optrivon Technologies</h1>
+        <p>Vision Is Beyond Seeing</p>
+      </div>
+
+    </div>
+
+    <!-- INTERNAL LINKING -->
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#product">Product</a></li>
+      <li><a href="#branches">Branches</a></li>
+      <li><a href="#vision">Vision</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+  </nav>
+
+  <!-- HERO SECTION -->
+
+  <section class="hero">
+
+    <div class="hero-text">
+
+      <h2>
+        Smart AI Glasses <br>
+        <span>For Visually Impaired People</span>
+      </h2>
+
+      <p>
+        Optrivon Technologies Private Limited is developing advanced AI-powered
+        smart glasses that help visually impaired people navigate safely through
+        voice guidance, obstacle detection and intelligent real-time assistance.
+      </p>
+
+      <div class="hero-buttons">
+
+        <button class="btn btn1">
+          Order Now
+        </button>
+
+        <button class="btn btn2">
+          Learn More
+        </button>
+
+      </div>
+
+    </div>
+
+    <div class="hero-image">
+
+      <!-- Replace with your product image -->
+      <img src="specs.jpeg" alt="Product">
+
+    </div>
+
+  </section>
+
+  <!-- ABOUT -->
+
+  <section id="about">
+
+    <h2 class="section-title">
+      About Company
+    </h2>
+
+    <div class="card about-container">
+
+      <div>
+
+        <h3 style="font-size:30px;color:#7b2cbf;margin-bottom:20px;">
+          Company Information
+        </h3>
+
+        <p style="font-size:18px;margin-bottom:20px;">
+          <b style="color:#ff0080;">Incorporation Date:</b>
+          05/01/2026
+        </p>
+
+        <h3 style="font-size:28px;color:#7b2cbf;">
+          Promoters
+        </h3>
+
+        <div class="promoter">
+
+          <img src="nani.jpeg" alt="Founder">
+
+          <div>
+            <h3>Nandini Gulati</h3>
+            <p>COO & Promoter</p>
+          </div>
+
+        </div>
+
+        <div class="promoter" style="background:#f3e8ff;">
+
+          <img src="ashutosh.jpeg" alt="Founder">
+
+          <div>
+            <h3>Ashutosh Dubey</h3>
+            <p>CEO & Promoter</p>
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="office">
+
+        <h3 style="font-size:32px;color:#6a00f4;">
+          Head Office
+        </h3>
+
+        <p style="margin-top:10px;font-size:18px;">
+          New Delhi, India
+        </p>
+
+        <!-- Replace with office image -->
+        <img src="opti.jpeg" alt="Office">
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- PRODUCT -->
+
+  <section id="product">
+
+    <h2 class="section-title">
+      Our Product
+    </h2>
+
+    <div class="card product-box">
+
+      <!-- Replace with product image -->
+      <img src="specs.jpeg" alt="Smart Glasses">
+
+      <div>
+
+        <h2 style="font-size:40px;color:#ff0080;">
+          AI Smart Navigation Glasses
+        </h2>
+
+        <p style="margin-top:20px;font-size:18px;line-height:1.8;">
+          Smart glasses specially designed for visually impaired people to help
+          them walk independently and safely using advanced artificial intelligence.
+        </p>
+
+        <div class="price">
+          Price : To Be Decided
+        </div>
+
+        <button class="btn btn1">
+          Order Product
+        </button>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- BRANCHES -->
+
+  <section id="branches">
+
+    <h2 class="section-title">
+      Branch Locations
+    </h2>
+
+    <div class="branches">
+
+      <div class="branch-card">
+        <div style="font-size:60px;">📍</div>
+        <h3>Kolkata</h3>
+      </div>
+
+      <div class="branch-card">
+        <div style="font-size:60px;">📍</div>
+        <h3>Chennai</h3>
+      </div>
+
+      <div class="branch-card">
+        <div style="font-size:60px;">📍</div>
+        <h3>Mumbai</h3>
+      </div>
+
+      <div class="branch-card">
+        <div style="font-size:60px;">📍</div>
+        <h3>Bhopal</h3>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- VISION -->
+
+  <section id="vision">
+
+    <div class="vision">
+
+      <h2>
+        Vision Is Beyond Seeing
+      </h2>
+
+      <p>
+        Our vision is to empower visually impaired people using advanced AI
+        technology and make independent living safer, smarter and more accessible.
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- CONTACT -->
+
+  <section id="contact">
+
+    <h2 class="section-title">
+      Contact Us
+    </h2>
+
+    <div class="card contact-box">
+
+      <div class="contact-info">
+
+        <div>
+          <h3>WhatsApp Chat</h3>
+          <p>+91 XXXXX XXXXX</p>
+        </div>
+
+        <div>
+          <h3>Helpline Email</h3>
+          <p>support@optrivon.com</p>
+        </div>
+
+        <div>
+          <h3>Helpline Number</h3>
+          <p>1800-000-0000</p>
+        </div>
+
+      </div>
+
+      <div class="contact-form">
+
+        <input type="text" placeholder="Your Name">
+
+        <input type="email" placeholder="Your Email">
+
+        <textarea rows="6" placeholder="Your Message"></textarea>
+
+        <button class="btn btn1">
+          Send Message
+        </button>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <img src="logo.jpg" alt="Logo">
+
+    <h2>Optrivon Technologies Private Limited</h2>
+
+    <p>
+      Vision Is Beyond Seeing
+    </p>
+
+    <p style="margin-top:20px;">
+      © 2026 Optrivon Technologies Private Limited. All Rights Reserved.
+    </p>
+
+  </footer>
+
+</body>
+
+</html>
